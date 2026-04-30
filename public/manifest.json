@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Facebook Marketplace + Groups — Unified Search",
+  "version": "1.0.0",
+  "description": "Aggregates Marketplace and Group listings from the page, with filters, rules, and optional AI labels.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.facebook.com/*", "https://facebook.com/*", "https://web.facebook.com/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.facebook.com/*", "https://facebook.com/*", "https://web.facebook.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "type": "module"
+    }
+  ]
+}
